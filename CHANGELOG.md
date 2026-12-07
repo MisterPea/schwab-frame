@@ -6,6 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.0.7] - 2026-12-07
+
+### Security
+- Resolved 12 vulnerabilities (3 moderate, 8 high, 1 critical). All upgrades stay within current major versions.
+- Direct dependencies:
+  - `electron` `^44.4.5` → `^44.12.1` (high — GHSA-x562-297c-g43g, GHSA-jr5w-w6x2-84p9)
+  - `vite` `^7.3.0` → `^7.3.8` (high — cross-origin script execution, `server.fs.allow` bypass, `launch-editor` command injection)
+  - `vitest` `^4.1.5` → `^4.1.12` (moderate — `@vitest/mocker` 4.1.11 → 4.1.12, GHSA-qxg6-89mg-rqv8, GHSA-xp26-3454-mjgp)
+- Transitive dependencies (lockfile only):
+  - `cross-spawn` 7.0.6 → 7.1.2 (critical — Windows command/argument injection), via `cross-env`
+  - `undici` 7.30.0 → 7.30.5 (high — 8 advisories incl. TLS validation bypass, cache poisoning, DoS), via `electron`, `jsdom`
+  - `follow-redirects` 1.16.0 → 1.16.3 (high — credential header leakage on redirect), via `wait-on` → `axios`
+  - `joi` 18.2.9 → 18.3.2 (high — GHSA-4528-x5fx-h6hg), via `wait-on`
+  - `body-parser` 2.3.0 → 2.4.0 (high — GHSA-27r3-jxmh-p828), via `@misterpea/schwab-node` → `express`
+  - `ws` 8.21.0 → 8.23.1 (high — GHSA-37g9-w4hg-h9qr), via `@misterpea/schwab-node`
+  - `zod` 4.3.6 → 4.6.7 (high — GHSA-mrhx-c7xc-m3w5), via `@misterpea/schwab-node`
+  - `qs` 6.16.0 → 6.17.1 (moderate — GHSA-6pq8-jhm2-2vcw), via `@misterpea/schwab-node` → `express`
+
+---
+
 ## [0.0.6] - 2026-10-16
 
 ### Security
