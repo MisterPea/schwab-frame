@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.0.8] - Unreleased
+
+### Security
+- Resolved 3 vulnerabilities (1 moderate, 2 high) via `npm audit fix`, lockfile only:
+  - `axios` 1.20.0 → 1.23.0 (high — GHSA-6746-99mh-37fc, GHSA-26pv-57r2-4g6r), via `wait-on`; drops `proxy-from-env`
+  - `parse5` 8.0.1 → 8.1.1 (high — GHSA-wp8c-jm64-5g84), via `jsdom`; pulls in `entities` 8.0.0 → 9.0.0
+  - `semver` 6.3.1 → 6.3.2, 7.7.4 → 7.8.6 and 7.8.5 → 7.8.6 (moderate — GHSA-rfgr-cjwv-66j6), via `@vitejs/plugin-react`, `keytar` and `electron`
+- No runtime code affected: `axios` and `parse5` are dev-only; `semver` is used only at build/install time.
+
+---
+
 ## [0.0.7] - 2026-12-07
 
 ### Security
